@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <title>前端網頁設計期中考</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "標楷體", "Microsoft JhengHei", sans-serif;
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background-color: #FFFF00;
+        }
+
+        /* 預設隱藏類別 */
+        .hidden {
+            display: none !important;
+        }
+
+        /* ================= 1. 主要遊戲/選單頁面版面 ================= */
+        #main-app-layout {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* 上方標題區 (高 30%) - 顯示圖片 */
+        .top-box {
+            height: 30vh;
+            width: 100%;
+            border-bottom: 2px solid #666;
+        }
+        .top-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* 下方容器 (高 70%) */
+        .bottom-container {
+            height: 70vh;
+            width: 100%;
+            display: flex;
+        }
+
+        /* 左側直列式按鈕區 (寬 20%) */
+        .left-menu {
+            width: 20vw;
+            height: 100%;
+            border-right: 2px solid #666;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-evenly;
+            align-items: center;
+            padding: 10px;
+            background-color: #FFFF00;
+        }
+        .menu-btn {
+            width: 85%;
+            padding: 12px 0;
+            background-color: #8B0000;
+            color: #FFFFFF;
+            font-size: 20px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+        }
+        .menu-btn:hover {
+            background-color: #A52A2A;
+            transform: scale(1.03);
+        }
+
+        /* 右側區域 (寬 80%) - 井字小遊戲 */
+        .game-content {
+            width: 80vw;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: #FFFF00;
+        }
+        .game-title {
+            font-size: 28px;
+            color: #8B0000;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        .board {
+            display: grid;
+            grid-template-columns: repeat(3, 80px);
+            grid-template-rows: repeat(3, 80px);
+            gap: 5px;
+            background-color: #8B0000;
+            padding: 5px;
+            border-radius: 10px;
+        }
+        .cell {
+            width: 80px;
+            height: 80px;
+            background-color: #FFFF00;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 40px;
+            font-weight: bold;
+            color: #8B0000;
+            cursor: pointer;
+            user-select: none;
+        }
+        .cell:hover {
+            background-color: #FFF8DC;
+        }
+        .game-status {
+            margin-top: 15px;
+            font-size: 22px;
+            color: #8B0000;
+            font-weight: bold;
+        }
+        .restart-btn {
+            margin-top: 10px;
+            padding: 6px 16px;
+            font-size: 16px;
+            background-color: #8B0000;
+            color: #FFF;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* ================= 2. 點擊「期中考」呈現的畫面 ================= */
+        #midterm-full-page {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-color: #FFFF00;
+            position: relative;
+        }
+
+        /* 期中考上方標題區 */
+        .midterm-top {
+            height: 30vh;
+            border-bottom: 2px solid #888;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .midterm-top h1 {
+            font-size: 32px;
+            color: #000;
+            font-weight: bold;
+        }
+
+        /* 期中考下方容器 */
+        .midterm-bottom {
+            height: 70vh;
+            display: flex;
+        }
+
+        /* 左側學號區 */
+        .midterm-left {
+            width: 20vw;
+            border-right: 2px solid #888;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #8B0000;
+            font-size: 24px;
+            font-weight: bold;
+            line-height: 1.25;
+        }
+
+        /* 右側姓名區 */
+        .midterm-right {
+            width: 80vw;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            align-items: center;
+            color: #8B0000;
+            font-size: 48px;
+            font-weight: bold;
+        }
+
+        /* 返回小遊戲按鈕（懸浮於右上方） */
+        .back-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            padding: 8px 16px;
+            background-color: #8B0000;
+            color: #FFF;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. 主畫面：圖片標題 + 左側選單 + 右側小遊戲 -->
+    <div id="main-app-layout">
+        <!-- 上方圖片標題 -->
+        <div class="top-box">
+            <img src="top.jpg" alt="標題圖片">
+        </div>
+
+        <div class="bottom-container">
+            <!-- 左側 5 個按鈕 -->
+            <div class="left-menu">
+                <button class="menu-btn" onclick="showMidtermPage()">期中考</button>
+                <button class="menu-btn" onclick="alert('目前在小遊戲頁面')">小遊戲</button>
+                <button class="menu-btn" onclick="alert('項目三')">項目三</button>
+                <button class="menu-btn" onclick="alert('項目四')">項目四</button>
+                <button class="menu-btn" onclick="location.href='https://reurl.cc/0k7z29'">健行行事曆</button>
+            </div>
+
+            <!-- 右側：名字的位置改成小遊戲 -->
+            <div class="game-content">
+                <div class="game-title">井字小遊戲 (Tic-Tac-Toe)</div>
+                <div class="board" id="board">
+                    <div class="cell" onclick="makeMove(0)"></div>
+                    <div class="cell" onclick="makeMove(1)"></div>
+                    <div class="cell" onclick="makeMove(2)"></div>
+                    <div class="cell" onclick="makeMove(3)"></div>
+                    <div class="cell" onclick="makeMove(4)"></div>
+                    <div class="cell" onclick="makeMove(5)"></div>
+                    <div class="cell" onclick="makeMove(6)"></div>
+                    <div class="cell" onclick="makeMove(7)"></div>
+                    <div class="cell" onclick="makeMove(8)"></div>
+                </div>
+                <div class="game-status" id="status">輪到玩家：X</div>
+                <button class="restart-btn" onclick="resetGame()">重新開始遊戲</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. 期中考完整畫面（點擊「期中考」按鈕後跳轉顯示） -->
+    <div id="midterm-full-page" class="hidden">
+        <button class="back-btn" onclick="showMainLayout()">返回遊戲</button>
+        
+        <!-- 期中考標題 -->
+        <div class="midterm-top">
+            <h1>健行資工前端網頁設計期中考</h1>
+        </div>
+
+        <div class="midterm-bottom">
+            <!-- 學號 -->
+            <div class="midterm-left">
+                <div>學號</div>
+                <div>B</div>
+                <div>1</div>
+                <div>1</div>
+                <div>3</div>
+                <div>1</div>
+                <div>3</div>
+                <div>0</div>
+                <div>2</div>
+                <div>0</div>
+            </div>
+
+            <!-- 姓名 -->
+            <div class="midterm-right">
+                <div>盧</div>
+                <div>峻</div>
+                <div>安</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 切換顯示「期中考畫面」
+        function showMidtermPage() {
+            document.getElementById('main-app-layout').classList.add('hidden');
+            document.getElementById('midterm-full-page').classList.remove('hidden');
+        }
+
+        // 切換回「主選單/小遊戲畫面」
+        function showMainLayout() {
+            document.getElementById('midterm-full-page').classList.add('hidden');
+            document.getElementById('main-app-layout').classList.remove('hidden');
+        }
+
+        // --- 井字遊戲程式邏輯 ---
+        let boardState = ["", "", "", "", "", "", "", "", ""];
+        let currentPlayer = "X";
+        let gameActive = true;
+
+        const winPatterns = [
+            [0, 1, 2], [3, 4, 5], [6, 7, 8],
+            [0, 3, 6], [1, 4, 7], [2, 5, 8],
+            [0, 4, 8], [2, 4, 6]
+        ];
+
+        function makeMove(index) {
+            if (boardState[index] !== "" || !gameActive) return;
+
+            boardState[index] = currentPlayer;
+            document.querySelectorAll('.cell')[index].innerText = currentPlayer;
+
+            if (checkWin()) {
+                document.getElementById('status').innerText = `玩家 ${currentPlayer} 獲勝！🎉`;
+                gameActive = false;
+                return;
+            }
+
+            if (boardState.every(cell => cell !== "")) {
+                document.getElementById('status').innerText = "平手！🤝";
+                gameActive = false;
+                return;
+            }
+
+            currentPlayer = currentPlayer === "X" ? "O" : "X";
+            document.getElementById('status').innerText = `輪到玩家：${currentPlayer}`;
+        }
+
+        function checkWin() {
+            return winPatterns.some(pattern => {
+                return pattern.every(index => boardState[index] === currentPlayer);
+            });
+        }
+
+        function resetGame() {
+            boardState = ["", "", "", "", "", "", "", "", ""];
+            currentPlayer = "X";
+            gameActive = true;
+            document.getElementById('status').innerText = "輪到玩家：X";
+            document.querySelectorAll('.cell').forEach(cell => cell.innerText = "");
+        }
+    </script>
+</body>
+</html>
